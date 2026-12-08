@@ -20,7 +20,8 @@ local MakeSpherical = MakeSpherical
 
 e2function void entity:makeSpherical( number radius )
 
-	if not MakeSpherical.CanTool( this ) then return false end
+	if not MakeSpherical.CanTool( this ) then return self:throw( "You can't make this entity spherical!", nil ) end
+	if not E2Lib.IsOwner( self, this ) then return self:throw( "You do not own this entity!", nil ) end
 
 	local constraintdata = MakeSpherical.CopyConstraintData( this, true )
 	MakeSpherical.ApplySphericalCollisionsE2( this, true, radius, nil )
@@ -30,7 +31,8 @@ end
 
 e2function void entity:removeSpherical()
 
-	if not MakeSpherical.CanTool( this ) then return false end
+	if not MakeSpherical.CanTool( this ) then return self:throw( "You can't make this entity spherical!", nil ) end
+	if not E2Lib.IsOwner( self, this ) then return self:throw( "You do not own this entity!", nil ) end
 
 	local constraintdata = MakeSpherical.CopyConstraintData( this, true )
 	MakeSpherical.ApplySphericalCollisionsE2( this, false, 0, nil )
